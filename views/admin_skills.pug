@@ -1,0 +1,34 @@
+extends layout
+
+block content
+  .row
+    .col-md-6
+      h3 Skills
+      p.lead Add or remove skills used in your CV/portfolio
+      each skill in skills
+        .card.mb-2
+          .card-body.d-flex.justify-content-between.align-items-center
+            .left
+              h5.mb-0= skill.name + (skill.category ? ` (${skill.category})` : '')
+              if skill.description
+                p.mb-0.small= skill.description
+              small.text-muted Level: #{skill.level || 'N/A'}
+            .right
+              form(method="post", action=`/admin/skills/${skill._id}?_method=DELETE`)
+                button.btn.btn-sm.btn-danger(type="submit") Delete
+    .col-md-6
+      h4 Add Skill
+      form(method="post", action="/admin/skills")
+        .mb-2
+          label.form-label(for="name") Skill name
+          input.form-control(type="text", name="name", required)
+        .mb-2
+          label.form-label(for="category") Category
+          input.form-control(type="text", name="category")
+        .mb-2
+          label.form-label(for="level") Level (1-5)
+          input.form-control(type="number", name="level" min="1" max="5")
+        .mb-2
+          label.form-label(for="description") Description
+          textarea.form-control(name="description", rows="2")
+        button.btn.btn-primary(type="submit") Add Skill

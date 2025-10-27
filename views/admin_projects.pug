@@ -1,0 +1,48 @@
+extends layout
+
+block content
+  .row
+    .col-md-6
+      h3 Projects
+      p.lead Manage your portfolio projects
+      each project in projects
+        .card.mb-2
+          .card-body
+            .d-flex.justify-content-between
+              .left
+                h5.card-title= project.title
+                p.mb-1 small.text-muted= project.year ? project.year : ''
+                p.mb-1= project.description
+                if project.tech && project.tech.length
+                  p.mb-1
+                    strong Tech:
+                    span= ' ' + project.tech.join(', ')
+                if project.url
+                  p.mb-0
+                    a(href=project.url, target="_blank") Visit
+              .right.text-end
+                form(method="post", action=`/admin/projects/${project._id}?_method=DELETE`)
+                  button.btn.btn-sm.btn-danger(type="submit") Delete
+                // quick edit form toggle could be added
+    .col-md-6
+      h4 Add Project
+      form(method="post", action="/admin/projects")
+        .mb-2
+          label.form-label(for="title") Title
+          input.form-control(type="text", name="title", required)
+        .mb-2
+          label.form-label(for="description") Description
+          textarea.form-control(name="description", rows="3")
+        .mb-2
+          label.form-label(for="tech") Tech (comma-separated)
+          input.form-control(type="text", name="tech")
+        .mb-2
+          label.form-label(for="url") URL
+          input.form-control(type="url", name="url")
+        .mb-2
+          label.form-label(for="year") Year
+          input.form-control(type="number", name="year")
+        .mb-2
+          label.form-label(for="thumbnail") Thumbnail URL
+          input.form-control(type="text", name="thumbnail")
+        button.btn.btn-primary(type="submit") Add Project
